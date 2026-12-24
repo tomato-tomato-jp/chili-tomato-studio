@@ -2,20 +2,31 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CHILI TOMATO STUDIO｜公式リンク集</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8XHJHNE9PN"></script>
 <script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){window.dataLayer.push(arguments)}
-gtag('js',new Date());
-gtag('config','G-8XHJHNE9PN',{
-  allow_google_signals:false,
-  allow_ad_personalization_signals:false,
-  content_group:'studio_links'
-});
-document.addEventListener('click',function(event){
-  const link=event.target.closest('nav a.game');
-  if(link)gtag('event','game_link_click',{game_id:'the_legacy',link_url:link.href});
-});
+(()=>{
+ if(location.hostname!=="tomato-tomato-jp.github.io"||!/^\/chili-tomato-studio\/(?:index\.html)?$/.test(location.pathname))return;
+ const tag=document.createElement("script");
+ tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id=G-DTVMVY7EX8";
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag("js",new Date());
+ const page=new URL(location.origin+location.pathname);
+ for(const [k,v] of new URLSearchParams(location.search))
+   if(/^utm_(source|medium|campaign|content|term|id)$/.test(k)&&/^[a-z0-9_.-]{1,80}$/i.test(v))page.searchParams.set(k,v);
+ const launch_mode=navigator.standalone||matchMedia("(display-mode: standalone)").matches?"pwa":"browser";
+ gtag("config","G-DTVMVY7EX8",{allow_google_signals:false,allow_ad_personalization_signals:false,content_group:"studio_links",page_location:page.href,launch_mode});
+ document.addEventListener("click",e=>{
+   const link=e.target.closest?.("nav a");
+   if(!link)return;
+   const game_id=link.dataset.game;
+   if(game_id)gtag("event","game_link_click",{game_id,link_url:link.href});
+   else {
+     const method={"x.com":"x","www.tiktok.com":"tiktok","youtube.com":"youtube","www.threads.com":"threads"}[link.hostname];
+     if(method)gtag("event","social_link_click",{method});
+   }
+ },true);
+ document.head.append(tag);
+})();
 </script>
 <meta name="description" content="CHILI TOMATO STUDIOのゲーム、遊び方、公式SNSはこちら。">
 <meta name="theme-color" content="#05051f">
@@ -59,10 +70,10 @@ footer details a{background:none;border:0;border-radius:0;text-decoration:underl
 <nav aria-label="公式リンク">
 <div id="renameNotice" hidden style="font-size:12px;line-height:1.55;text-align:center;padding:5px 0">「THE LEGACY」は「ETERⅨ」に名称変更しました。<br>旧URLからも引き続きアクセスできます。</div><script>
 if (Date.now() < Date.parse('2027-01-23T00:00:00+08:00')) document.getElementById('renameNotice').hidden=false;
-</script><a class="game" href="./eternine/"><img src="./the-legacy/og-stadium-v1.png" alt="ETERⅨ"><span class="beta">オープンβテスト実施中</span><span class="row">無料でプレイする</span></a>
+</script><a class="game" data-game="eternine" href="./eternine/"><img src="./the-legacy/og-stadium-v1.png" alt="ETERⅨ"><span class="beta">オープンβテスト実施中</span><span class="row">無料でプレイする</span></a>
 
 <a class="row" href="https://x.com/CTomato_Studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3H8L22 21H16ZM21 3L13 12M11 13L2 21"/></svg><span>公式X<small>@CTomato_Studio</small></span></a>
 <a class="row" href="https://www.tiktok.com/@tomato_tomato.jp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h3c.4 3 2 4.6 5 5v3a8 8 0 0 1-5-1.8V16a6.3 6.3 0 1 1-7-6.3V13a3.1 3.1 0 1 0 4 3Z"/></svg><span>TikTok<small>@tomato_tomato.jp</small></span></a>
 <a class="row" href="https://youtube.com/@tomato_tomato_jp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4"/><path fill="currentColor" stroke="none" d="M10 8.5v7l6-3.5Z"/></svg><span>YouTube<small>@tomato_tomato_jp</small></span></a>
 <a class="row" href="https://www.threads.com/@tomato_tomato.jp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8C19.5 4 16.8 2 12 2 6 2 3 5.8 3 12s3.2 10 9 10c5 0 8.4-2.5 8.4-6 0-3.3-3-5.2-7.4-5.2-3 0-5 1.2-5 3.4 0 1.7 1.5 3 3.6 3 3.1 0 4.5-2.3 4.5-6 0-3.1-1.4-5-4.2-5-1.8 0-3 .7-3.9 2"/></svg><span>Threads<small>@tomato_tomato.jp</small></span></a>
-</nav><footer><details><summary>アクセス解析について</summary><div>当サイトでは、Google アナリティクス（GA4）を使って、訪問数や流入元、ゲームへのリンクのクリックなどを集計し、サイトの改善に役立てています。Google は Cookie などを利用して情報を収集します。<br><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google によるデータの利用</a> ／ <a href="https://tools.google.com/dlpage/gaoptout?hl=ja">オプトアウト</a></div></details>© CHILI TOMATO STUDIO</footer></main></body></html>
+</nav><footer><details><summary>アクセス解析について</summary><div>当サイトでは、Google アナリティクス（GA4）を使って、訪問数や流入元、ゲームやSNSへのリンクのクリックなどを集計し、サイトの改善に役立てています。Google は Cookie などを利用して情報を収集します。<br><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google によるデータの利用</a> ／ <a href="https://tools.google.com/dlpage/gaoptout?hl=ja">オプトアウト</a></div></details>© CHILI TOMATO STUDIO</footer></main></body></html>
