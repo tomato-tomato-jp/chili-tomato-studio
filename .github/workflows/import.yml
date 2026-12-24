@@ -1,0 +1,26 @@
+name: Import verified release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    if: github.repository_id == '1509608829'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import only tracked public files from the approved tree
+        run: |
+          set -euo pipefail
+          origin="$RUNNER_TEMP/release"
+          git init -q "$origin"
+          git -C "$origin" fetch --no-tags --depth=1 https://github.com/tomato-tomato-jp/chili-tomato-studio.git refs/heads/main
+          test "$(git -C "$origin" rev-parse FETCH_HEAD^{tree})" = 113b65a95dcb5b2fbc8b75b81f73b457cb16f33a
+          git -C "$origin" archive FETCH_HEAD | tar -xf - --exclude=.github
+          git add -A
+          test "$(git ls-files | wc -l)" = 1755
+          test "$(git diff --cached --name-only -- .github)" = ""
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified studio files'
+          git push origin HEAD:main
