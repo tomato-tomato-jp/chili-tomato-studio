@@ -1,0 +1,1 @@
+importScripts("../the-legacy/sw.js");
