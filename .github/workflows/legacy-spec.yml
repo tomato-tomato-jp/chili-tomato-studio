@@ -1,0 +1,69 @@
+name: ETERIX delivery
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: legacy-spec
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check delivery contents and entry points
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib as p, subprocess, hashlib, json
+          allowed={'index.html','links','delivery-quest','studio-icon-180-v1.png','studio-icon-192-v1.png','studio-icon-512-v1.png','studio.webmanifest','README.md','web-release.json','.github'}
+          payload=json.loads(p.Path('web-release.json').read_text())
+          digest=hashlib.sha256()
+          count=0
+          for f in sorted(subprocess.check_output(['git','ls-files','-z']).decode().strip('\0').split('\0')):
+              path=p.Path(f)
+              assert path.is_file() and not path.is_symlink(),f
+              if path.parts[0] in allowed: continue
+              assert path.parts[0] in ['diamond-legacy','eternine','the-legacy'],f
+              assert path.suffix in '.js .css .html .webmanifest .png .jpg .webp .bin .m4a .pdf'.split(),f
+              data=path.read_bytes()
+              if path.suffix in ['.js','.html']:
+                  assert b'sourceMappingURL=' not in data
+              digest.update(f.encode());digest.update(data);count+=1
+          assert count==payload['files'] and digest.hexdigest()==payload['sha256']
+          for root in ['eternine','the-legacy','diamond-legacy']:
+              base=p.Path(root)
+              for icon in json.loads((base/'manifest.webmanifest').read_text())['icons']:
+                  assert (base/icon['src'].split('?')[0]).is_file()
+          assert ('data-app-version="'+payload['version']+'"') in p.Path('eternine/index.html').read_text()
+          PY
+          for file in eternine/*.js the-legacy/*.js diamond-legacy/*.js; do node --check "$file"; done
+      - name: Open public game and both previous addresses
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.55.0
+          python3 -m http.server 8798 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          node <<'NODE'
+          const {chromium}=require('playwright-core');
+          (async()=>{const b=await chromium.launch({channel:'chrome'});try{
+          for(const root of ['eternine','the-legacy','diamond-legacy']){
+          const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'})
+          let errors=[]
+          p.on('pageerror',e=>errors.push(e.message))
+          await p.route('https://**',r=>r.abort())
+          await p.goto('http://127.0.0.1:8798/'+root+'/')
+          await p.waitForURL('**/eternine/',{timeout:10000})
+          await p.waitForFunction(()=>typeof makeWorld==='function'&&typeof db==='function'&&document.querySelector('button'),null,{timeout:12000})
+          console.log(root,p.url(),await p.title(),errors)
+          if(errors.length)throw new Error(errors.join('/'))
+          await p.close()
+          }
+          }finally{await b.close()}})()
+          NODE
