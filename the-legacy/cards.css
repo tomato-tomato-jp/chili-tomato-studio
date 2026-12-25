@@ -3095,3 +3095,16 @@ body:has(#editions[open]) {
 #editions .pk-shell .pk-brand img{width:33cqw;height:33cqw;top:49%}
 #editions .pk-legacy .pk-edition{inset:63% 4% auto;height:13%;background:linear-gradient(98deg,#22081a,#611d39,#250c1c);border:.4cqw solid var(--foil);outline:.2cqw solid var(--foil);outline-offset:-1.5cqw;font:600 6cqw Georgia,serif;letter-spacing:.25em;padding-left:.25em}
 #editions .pk-shell .pk-brand{font:500 6.5cqw Georgia,serif;letter-spacing:.08em;padding-left:.08em;background-repeat:no-repeat}
+
+/* GOLD STARS • original portraits, team seal and group artwork */
+.gs-player-0 .gs-portrait{background-image:url(./gs27/gr-0.webp)}
+.gs-player-1 .gs-portrait{background-image:url(./gs27/gr-1.webp)}
+.gs-player-2 .gs-portrait{background-image:url(./gs27/gr-2.webp)}
+.gs-player-3 .gs-portrait{background-image:url(./gs27/gr-3.webp)}
+.gs-player-4 .gs-portrait{background-image:url(./gs27/gr-4.webp)}
+.gs-player-5 .gs-portrait{background-image:url(./gs27/gr-5.webp)}
+.gs-player-6 .gs-portrait{background-image:url(./gs27/gr-6.webp)}
+.gs-card .gs-portrait{background-size:100% auto;background-position:center 36%;background-repeat:no-repeat;mask-image:linear-gradient(transparent 9%,black 24% 54%,transparent 78%)}
+.gs-card .gs-portrait:empty:before{display:none}
+.gs-card .gs-foot:before{content:"";position:absolute;bottom:47cqw;right:4cqw;width:20cqw;height:20cqw;background:url(./gs27/crest.png) center/contain no-repeat}
+.gs-wrapper{background:linear-gradient(transparent 49%,#210e04 68%),url(./gs27/group.webp) center 9%/100% auto no-repeat,#210e04}
