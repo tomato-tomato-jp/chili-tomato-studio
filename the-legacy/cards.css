@@ -2814,7 +2814,7 @@ body:has(#editions[open]) {
  filter:drop-shadow(0 .22cqw .12cqw #030609c9)
 }
 #editions .ed-card.bnr :is(.ed-top b,.ed-year,.ed-pos) .nj-ink{filter:drop-shadow(0 .16cqw .32cqw #000)}
-#editions .ed-card .ed-photo:has(>img:is([src$="trust16.webp"],[src$="yanagita16.webp"])){
+#editions .ed-card .ed-photo:has(>img:is([src$="trust16.webp"],[src$="yanase-v1.webp"])){
  transform:translateY(6cqw);mask-image:linear-gradient(transparent,#000 5cqw);-webkit-mask-image:linear-gradient(transparent,#000 5cqw)
 }
 #editions .ed-card.bnr{
@@ -2847,20 +2847,20 @@ body:has(#editions[open]) {
  filter:drop-shadow(0 .2cqw .2cqw black) drop-shadow(0 0 .55cqw #ffffff80);
  --silver-tone:linear-gradient(176deg,#fff,#ddd 32%,#929292 47%,#fff 53%,#fff 70%,#bbb);--stamp:var(--silver-tone)
 }
-#editions .ed-card .ed-photo:has(>img:is([src$="trust16.webp"],[src$="yanagita16.webp"])){
+#editions .ed-card .ed-photo:has(>img:is([src$="trust16.webp"],[src$="yanase-v1.webp"])){
  transform:translate(10cqw,6cqw);
  mask-image:linear-gradient(transparent,#000 5cqw),linear-gradient(90deg,transparent,#000 12cqw);
  -webkit-mask-image:linear-gradient(transparent,#000 5cqw),linear-gradient(90deg,transparent,#000 12cqw);
  -webkit-mask-composite:source-in;mask-composite:intersect
 }
-#editions .ed-card:has(img[src$="yanagita16.webp"]) .ed-print{background:linear-gradient(130deg,#13141b,#24232e 42%,#0b0c16 72%)}
+#editions .ed-card:has(img[src$="yanase-v1.webp"]) .ed-print{background:linear-gradient(130deg,#13141b,#24232e 42%,#0b0c16 72%)}
 #editions .ed-card:has(img[src$="trust16.webp"]) .ed-print{background:linear-gradient(130deg,#182337,#152338 40%,#0c1320 72%)}
 #editions .ed-card.bnr .ed-photo{filter:grayscale(1) contrast(1.26) brightness(.89)}
 #editions .ed-card.bnr .ed-photo:before{opacity:calc(.24 + .39 * var(--foil-power,0))}
 #editions .ed-card.bnr .ed-photo:after{opacity:.48}
 
 /* Full-width crop only. All LR photos share the same foil. */
-#editions .ed-card .ed-photo:has(>img.nj-routine[src$="yanagita16.webp"]){
+#editions .ed-card .ed-photo:has(>img.nj-routine[src$="yanase-v1.webp"]){
  transform:translateY(6cqw);
  -webkit-mask-image:linear-gradient(transparent,#000 5cqw);mask-image:linear-gradient(transparent,#000 5cqw);
  -webkit-mask-composite:source-over;mask-composite:add;
@@ -3028,3 +3028,23 @@ body:has(#editions[open]) {
 .pk-shell .pk-book{top:82.4%;color:#ffe3ad;font-weight:600}
 #editions .ac-bar .ed-sample{width:54px;flex:none}
 @media(prefers-reduced-motion:reduce){#editions .ed-wrap.pk-shell:after{animation:none}#editions .ed-store>.pk-shell{transition:none}}
+
+/* Both fragments carry the same imprint during the opening animation. */
+.pk-shell .pk-brand,.pk-shell .pk-edition{
+ position:absolute;inset:7.1% 0 auto;height:15.2%;display:grid;place-items:center;
+ box-sizing:border-box;pointer-events:none;white-space:nowrap;
+ background:linear-gradient(107deg,#090a0e,#25232a 34%,#0d0f13 62%,#1d1920);
+ border-block:.48cqw solid #c8a064;color:#f9e6bc;
+ font:normal 500 12cqw/1 Georgia,"Times New Roman",serif;
+ letter-spacing:.19em;padding-left:.19em;text-shadow:0 0 2cqw #e0ac5855
+}
+.pk-shell .pk-brand:before,.pk-shell .pk-brand:after{
+ content:"";position:absolute;top:50%;width:12%;height:.35cqw;
+ background:linear-gradient(90deg,transparent,#e3bc77);left:3%
+}
+.pk-shell .pk-brand:after{left:auto;right:3%;transform:rotate(180deg)}
+.pk-shell .pk-edition{
+ inset:63.3% 5% auto;height:12.5%;font-size:13cqw;font-weight:700;
+ background:linear-gradient(100deg,#2b1022,#622743,#290e1e);
+ border-color:#d4a158;color:#ffe19e;text-shadow:0 .5cqw .5cqw #180717
+}
