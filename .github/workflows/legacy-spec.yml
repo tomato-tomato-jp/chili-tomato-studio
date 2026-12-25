@@ -28,7 +28,11 @@ jobs:
           payload=json.loads(p.Path('web-release.json').read_text())
           digest=hashlib.sha256()
           count=0
-          for f in sorted(subprocess.check_output(['git','ls-files','-z']).decode().strip('\0').split('\0')):
+          files=subprocess.check_output(['git','ls-files','-z']).decode().strip('\0').split('\0')
+          # The approval workflow hashes paths in pathlib order. Keep the
+          # legacy order for the existing 1.5.24 manifest.
+          files=sorted(files) if payload['version']=='1.5.24' else sorted(files,key=p.Path)
+          for f in files:
               path=p.Path(f)
               assert path.is_file() and not path.is_symlink(),f
               if path.parts[0] in allowed: continue
