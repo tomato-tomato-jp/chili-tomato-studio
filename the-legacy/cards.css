@@ -3048,3 +3048,50 @@ body:has(#editions[open]) {
  background:linear-gradient(100deg,#2b1022,#622743,#290e1e);
  border-color:#d4a158;color:#ffe19e;text-shadow:0 .5cqw .5cqw #180717
 }
+
+/* Special series. Optional illustrated layers are not part of the shipping bundle. */
+.gs-card .gs-print,.gs-wrapper{
+ background:radial-gradient(ellipse at 40% 35%,#96561c,transparent 56%),repeating-linear-gradient(125deg,#ffffff06 0 1px,transparent 1px 5px),#230e03;
+ color:#ffe19c;font-family:Palatino,Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif
+}
+.gs-card .gs-print{position:absolute;inset:0;border:1.2cqw solid #db9c39;box-shadow:inset 0 0 0 .55cqw #4c2607,inset 0 0 0 .85cqw #ffda89;display:flex;flex-direction:column;padding:4cqw;text-shadow:0 .4cqw .7cqw #270e00;isolation:isolate}
+.gs-card .gs-top,.gs-card .gs-meta,.gs-card .gs-team{display:flex;align-items:center;justify-content:space-between}
+.gs-card .gs-top{font:bold 3.6cqw Georgia;letter-spacing:.14em}
+.gs-card .gs-top b{font:bold italic 10cqw Georgia}
+.gs-card .gs-meta{font-size:4.1cqw;border-top:.3cqw solid #ffdc9077;padding-top:1.6cqw}
+.gs-portrait{position:absolute;inset:0;z-index:-1;background-position:50% 20%;background-size:cover;mask-image:linear-gradient(#0005,#000 20% 52%,transparent 80%)}
+.gs-portrait:empty:before{content:"GR";position:absolute;inset:22% 0 auto;font:bold italic 33cqw Georgia;text-align:center;color:#ffd69838}
+.gs-card .gs-foot{margin-top:auto;text-align:left;line-height:1.32;font-size:4.2cqw}
+.gs-card .gs-foot strong{display:block;white-space:nowrap;font:700 8.1cqw/1.4 "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.04em;color:#fff0b1}
+.gs-card:is(.gs-player-4,.gs-player-5,.gs-player-6) .gs-foot strong{font-size:6.05cqw;letter-spacing:0}
+.gs-card .gs-team{letter-spacing:.075em;margin-bottom:2cqw}
+.gs-card .gs-team small{font:600 3.2cqw Georgia}
+.gs-ratings,.gs-skill{text-align:center;border-top:.28cqw solid #d29747;padding-top:1.4cqw;font-size:5cqw}
+.gs-skill{border:0;font-size:4.2cqw;letter-spacing:.2em}
+.gs-wrapper{position:relative;isolation:isolate;width:min(62%,230px);aspect-ratio:59/86;margin:14px auto;container-type:inline-size;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;box-shadow:0 6px 14px #0009,inset 0 0 0 2px #d3a457}
+.gs-wrapper:before,.gs-wrapper:after{content:'';position:absolute;inset:0 0 auto;height:4%;background:repeating-linear-gradient(90deg,#633105,#ffdc86 2px,#9d6918 4px)}
+.gs-wrapper:after{top:auto;bottom:0}
+.gs-wrapper .gs-mark{font:500 9cqw Georgia;letter-spacing:.15em;display:grid;place-items:center;width:100%;height:36cqw;background-position:center;background-repeat:no-repeat;background-size:40cqw}
+.gs-wrapper strong{font:600 7.5cqw Georgia;letter-spacing:.08em}
+.gs-wrapper span:last-child{font:400 7.5cqw Georgia;letter-spacing:.2em;margin:1cqw 0 10cqw}
+#editions .pk-first{--foil:#ffcb78;--enamel:#60260c}
+#editions .pk-second{--foil:#bdeaff;--enamel:#152d60}
+#editions .pk-gear{--foil:#f5b86d;--enamel:#413328}
+#editions .pk-stadium{--foil:#9edcc2;--enamel:#10463c}
+#editions .pk-japan{--foil:#f4d6b2;--enamel:#17243d}
+#editions .pk-legacy{--foil:#ffcf83;--enamel:#611d39}
+#editions .pk-live{--foil:#74ffff;--enamel:#03505c}
+#editions .pk-shell .pk-brand{
+ inset:6.7% 0 auto;height:16%;border:0;
+ background:linear-gradient(90deg,#0009,transparent 4%,#fff2 7%,transparent 12% 88%,#fff2 93%,transparent 96%,#0009),
+ radial-gradient(ellipse at center,#090911 17%,transparent 70%),repeating-linear-gradient(125deg,#ffffff08 0 .22cqw,transparent .22cqw 1cqw),linear-gradient(var(--enamel),#090912 96%);
+ box-shadow:inset 0 .45cqw var(--foil),inset 0 -.35cqw var(--foil),0 .5cqw 1cqw #0009
+}
+#editions .pk-shell .pk-brand:before,#editions .pk-shell .pk-brand:after{
+ top:16%;height:68%;width:28%;left:5%;background:var(--foil);
+ clip-path:polygon(0 0,100% 0,100% 3%,14% 3%,3% 20%,3% 49%,78% 49%,85% 39%,92% 50%,85% 61%,78% 52%,3% 52%,3% 80%,14% 97%,100% 97%,100% 100%,13% 100%,0 81%,0 19%,13% 0)
+}
+#editions .pk-shell .pk-brand:after{left:auto;right:5%}
+#editions .pk-shell .pk-brand img{width:33cqw;height:33cqw;top:49%}
+#editions .pk-legacy .pk-edition{inset:63% 4% auto;height:13%;background:linear-gradient(98deg,#22081a,#611d39,#250c1c);border:.4cqw solid var(--foil);outline:.2cqw solid var(--foil);outline-offset:-1.5cqw;font:600 6cqw Georgia,serif;letter-spacing:.25em;padding-left:.25em}
+#editions .pk-shell .pk-brand{font:500 6.5cqw Georgia,serif;letter-spacing:.08em;padding-left:.08em;background-repeat:no-repeat}
